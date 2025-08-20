@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Undian QRIS</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 800px;
+        margin: 20px auto;
+        background: #ffffff22;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+      h1 {
+        margin-bottom: 20px;
+      }
+      form {
+        margin: 15px 0;
+      }
+      input,
+      button {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+      }
+      input {
+        width: 200px;
+      }
+      button {
+        background: #4a47a3;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background: #372f85;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        background: #ffffff33;
+        margin: 5px auto;
+        padding: 10px;
+        border-radius: 8px;
+        max-width: 400px;
+      }
+      .highlight {
+        background: #28a745;
+        font-weight: bold;
+      }
+      .btn-new {
+        background: #ff9800;
+        font-weight: bold;
+      }
+      .btn-new:hover {
+        background: #e68900;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎉 Sistem Undian QRIS BRI BO Selong 🎉</h1>
+
+      <!-- Form tambah peserta -->
+      <h2>Tambah Nasabah</h2>
+      <form method="POST">
+        <input type="text" name="nama" placeholder="Nama peserta" required />
+        <input type="number" name="poin" placeholder="Jumlah poin" required />
+        <button type="submit" name="tambah">Tambah</button>
+      </form>
+
+      <!-- Daftar peserta -->
+      <h2>Daftar Nasabah</h2>
+      <ul>
+        {% for id, nama, poin in peserta %}
+        <li>{{ nama }} - {{ poin }} poin (Peluang: {{ peluang[nama] }})</li>
+        {% else %}
+        <li>Belum ada peserta</li>
+        {% endfor %}
+      </ul>
+
+      <!-- Tombol undi -->
+      <form method="POST">
+        <button type="submit" name="undi">🎲 Undi Pemenang 🎲</button>
+      </form>
+
+      <!-- Hasil pemenang -->
+      <h2>🏆 Pemenang</h2>
+      <ul>
+        {% for p in pemenang %}
+        <li class="highlight">{{ p }}</li>
+        {% else %}
+        <li>Belum ada pemenang</li>
+        {% endfor %}
+      </ul>
+
+      <!-- Tombol undian baru selalu ada di bawah -->
+      <form method="POST">
+        <button type="submit" name="undian_baru" class="btn-new">
+          🔄 Undian Baru
+        </button>
+      </form>
+    </div>
+  </body>
+</html>
